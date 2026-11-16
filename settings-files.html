@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings Files - Analog Click Support</title>
+<meta name="description" content="Download sample settings files for Analog Click, or write your own. Everything the app reads is described here.">
+<meta name="theme-color" content="#0e0f10">
+<link rel="icon" href="assets/app-icon.png">
+<link rel="apple-touch-icon" href="assets/app-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/app-icon.png" alt="">Analog Click <span>Support</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="settings-files.html" aria-current="page">Settings Files</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="#ja" lang="ja">日本語</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Analog Click</p>
+      <h1>Settings Files</h1>
+      <p class="lead">A settings file is one JSON file that holds a screen layout and the actions that go with it. It can also hold a landscape layout.</p>
+    </div>
+  </div>
+
+  <div class="wrap doc-layout">
+    <details class="toc" id="toc" open>
+      <summary>On this page</summary>
+      <ul></ul>
+    </details>
+
+    <article class="doc">
+<p>Importing one replaces your layout and adds its actions to My Set. If My Set already has an action for the same moves, the one in the file replaces it. If the file has no landscape layout, your landscape layout stays as it is. A file missing its layout or actions changes nothing.</p>
+<div class="callout"><p>Importing and exporting need the Full Version.</p></div>
+
+<h2>Samples</h2>
+<div class="samples">
+  <a class="card sample" href="https://drive.google.com/uc?export=download&amp;id=1LKu7ettnaHOVGh-3IZAlQTQ6qONKhNWm"><strong>Boombox</strong><span>Keys play, pause, and skip. The reel chooses songs, and the roller sets the volume.</span><em><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download</em></a>
+  <a class="card sample" href="https://drive.google.com/uc?export=download&amp;id=1eaCor1bxJDX-k4dfwPRA40dIK1G-1GYM"><strong>Focus Timer</strong><span>Slide and spin the reel to start a 25-minute or 5-minute timer.</span><em><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download</em></a>
+  <a class="card sample" href="https://drive.google.com/uc?export=download&amp;id=15kE4Ee9zAhNm8w7EfYsPDSYkqWDE1wcN"><strong>Flashlight Panel</strong><span>Button: flashlight. Lever: blink. Switch: SOS. Bolt: white screen. Roller: brightness.</span><em><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download</em></a>
+</div>
+<p>Each sample's screens and full contents are at the bottom of this page.</p>
+
+<h2>How to use a sample</h2>
+<ol>
+  <li>Download a file and save it to the Files app.</li>
+  <li>In Analog Click, open Settings and choose Import Settings File.</li>
+  <li>Check the contents and tap Import.</li>
+</ol>
+
+<h2>Export your own</h2>
+<p>In Settings, choose Export Settings File. Your layouts for both orientations and My Set are saved to one file. You can edit the exported file and import it again.</p>
+
+<h2>Make your own settings file</h2>
+<p>A settings file is a UTF-8 text file with the extension .json. You can write one in any text editor, or give this page to an AI assistant and describe the panel you want. Everything the app reads is described below.</p>
+
+<h3>The whole file</h3>
+<pre>{
+  "version": 1,
+  "name": "My Panel",
+  "layout": ["knock:0:0", "slider:1:3", "reel:1:5"],
+  "layoutLandscape": ["knock:0:0", "reel:0:2", "slider:6:2"],
+  "bindings": [
+    { "actions": ["knockIn"], "builtIn": "toggleLight" },
+    { "actions": ["sliderRight", "reelSpin"], "builtIn": "timer25" },
+    { "actions": ["knockOut"], "builtIn": "showText", "text": "Back in 5 minutes" }
+  ],
+  "analog": [
+    { "control": "reel", "target": "volume" }
+  ]
+}</pre>
+<ul>
+  <li><code>version</code> (required): Always <code>1</code>.</li>
+  <li><code>name</code> (required): The file's name, 1 to 100 characters. It is shown when you import the file.</li>
+  <li><code>layout</code> (required): The portrait layout. A list of controls and where they go. At least one.</li>
+  <li><code>layoutLandscape</code> (optional): The landscape layout, written the same way. Leave it out to keep your current landscape layout. If you include it, it can't be empty.</li>
+  <li><code>bindings</code> (required): The actions. Each one runs a built-in action when you move controls in a set order. 1 to 100 of them.</li>
+  <li><code>analog</code> (optional): Controls that set a level directly while you move them, like a volume wheel.</li>
+</ul>
+<p>Names are case-sensitive. Keys the app doesn't know are ignored. The file can be up to 1 MB.</p>
+
+<h3>Layouts</h3>
+<p>Each entry is <code>"control:column:row"</code>. The column and row are the cell of the control's top-left corner. Counting starts at 0 from the top left.</p>
+<ul>
+  <li>Portrait: 6 columns by 12 rows. Columns 0 to 5, rows 0 to 11.</li>
+  <li>Landscape: 12 columns by 6 rows. Columns 0 to 11, rows 0 to 5.</li>
+  <li>The top-right cell holds the settings button and can't be used: 5:0 in portrait, 11:0 in landscape.</li>
+  <li>A control must fit inside the grid and can't overlap another control.</li>
+  <li>Most controls can be placed twice. Add <code>2</code> to the name for the second one, like <code>knock2</code>. Place the first one too.</li>
+  <li>Some controls have a large size, like <code>sliderLarge</code>. A control and its large size can't both be on the screen, and the large size has no second copy.</li>
+  <li>The Track Display (<code>trackDisplay</code>) can be placed once.</li>
+</ul>
+<p>If any entry breaks these rules, the file isn't imported.</p>
+
+<p>Every standard control, portrait. Each cell shows its column:row. The red cell is the settings button.</p>
+<img class="portrait" src="assets/controls-portrait-grid.jpg" width="736" height="1600" loading="lazy" alt="Portrait grid with every standard control placed">
+<p>Large sizes and second copies, landscape.</p>
+<img src="assets/controls-second-landscape-grid.jpg" width="1600" height="736" loading="lazy" alt="Landscape grid with large roller, large bolt, large vertical roller, and second copies of the button, lever, and weight">
+<img src="assets/controls-large-landscape-grid.jpg" width="1600" height="736" loading="lazy" alt="Landscape grid with the large reel, large slider, and track display">
+
+<h3>Controls</h3>
+<p>Size is columns × rows. The moves are what you write in <code>actions</code>. The analog name is what you write in <code>analog</code>.</p>
+<ul>
+  <li><code>knock</code> Click Button / ノック式ボタン, 2×2. Moves: <code>knockIn</code>, <code>knockOut</code>.</li>
+  <li><code>weight</code> Weight / おもり, 1×2. Moves: <code>weightUp</code>, <code>weightDown</code>. Shake the iPhone to move it. Shaking does nothing unless a weight is on the screen.</li>
+  <li><code>lever</code> Flip Lever / 跳ね上げレバー, 2×2. Moves: <code>leverUp</code>, <code>leverDown</code>.</li>
+  <li><code>slider</code> Slider / スライダー, 4×1. <code>sliderLarge</code>, 6×3. Moves: <code>sliderLeft</code>, <code>sliderRight</code>. Analog: <code>slider</code>.</li>
+  <li><code>roller</code> Horizontal Roller / 横ローラー, 4×1. <code>rollerLarge</code>, 4×2. Move: <code>rollerSpin</code>. Analog: <code>roller</code>, and <code>roller2</code> for the second copy.</li>
+  <li><code>reel</code> Reel / リール, 4×4. <code>reelLarge</code>, 6×6, can show your songs in its center. Moves: <code>reelSpin</code>, <code>reelClockwise</code>, <code>reelCounterclockwise</code>. Analog: <code>reel</code>.</li>
+  <li><code>verticalRoller</code> Vertical Roller / 縦ローラー, 1×2. <code>verticalRollerLarge</code>, 2×4. Move: <code>verticalRollerSpin</code>. Analog: <code>verticalRoller</code>, and <code>verticalRoller2</code> for the second copy.</li>
+  <li><code>guardedSwitch</code> Guarded Switch / カバー付きスイッチ, 2×2. Moves: <code>switchOn</code>, <code>switchOff</code>.</li>
+  <li><code>bolt</code> Cocking Bolt / コッキングボルト, 4×1. <code>boltLarge</code>, 4×2. Move: <code>boltCycle</code>.</li>
+  <li><code>arrows</code> Arrow Buttons / 矢印ボタン, 4×2. Moves: <code>arrowLeft</code>, <code>arrowCenter</code>, <code>arrowRight</code>, <code>arrowLeftHold</code>, <code>arrowRightHold</code>. Holding an arrow for half a second sends its hold instead of its press.</li>
+  <li><code>ignition</code> Ignition Key / イグニッションキー, 3×3. Moves: <code>ignitionOn</code>, <code>ignitionStart</code>, <code>ignitionOff</code>.</li>
+  <li><code>rotaryDial</code> Rotary Dial / 回転盤, 4×4. Moves: <code>dialOne</code>, <code>dialTwo</code>, <code>dialThree</code>, <code>dialFour</code>, <code>dialFive</code>, <code>dialSix</code>, <code>dialSeven</code>, <code>dialEight</code>, <code>dialNine</code>, <code>dialZero</code>, one for each number dialed.</li>
+  <li><code>throttle</code> Throttle Grip / アクセルグリップ, 4×2. Moves: <code>throttleTwist</code>, <code>throttleFull</code>. Swipe down to twist it; it plays its own engine sound with any sound pattern except Silent.</li>
+  <li><code>trackDisplay</code> Track Display / 曲名表示, 6×2. No moves. Shows your songs while a control is set to <code>trackList</code>.</li>
+  <li><code>barometer</code> Barometer / 晴雨計, 1×1. <code>barometerLarge</code>, 2×2. No moves. Shows the coming weather as a single mark from your iPhone's pressure sensor; tap it to turn to tonight's moon. The readings never leave the phone. One copy only.</li>
+</ul>
+<p>Second copies: <code>knock2</code>, <code>weight2</code>, <code>lever2</code>, <code>slider2</code>, <code>roller2</code>, <code>reel2</code>, <code>verticalRoller2</code>, <code>guardedSwitch2</code>, <code>bolt2</code>, <code>arrows2</code>, <code>ignition2</code>, <code>rotaryDial2</code>, <code>throttle2</code>. A large size counts as the first copy, so <code>reelLarge</code> sends the same moves as <code>reel</code>.</p>
+
+<h3>Actions (bindings)</h3>
+<pre>{ "actions": ["sliderRight", "reelSpin"], "builtIn": "timer25" }</pre>
+<ul>
+  <li><code>actions</code> (required): The moves, in order, 1 to 3 of them. Do them all within 4 seconds and the built-in action runs.</li>
+  <li><code>builtIn</code> (required): What runs. See the list below.</li>
+  <li><code>text</code>: Only for the five built-in actions that need words or an address, and required for them. 1 to 500 characters. Don't write it for any other action.</li>
+</ul>
+<p>How moves are matched:</p>
+<ul>
+  <li>A move without 2 runs from either copy of a control. <code>knockIn</code> works on <code>knock</code> and <code>knock2</code>.</li>
+  <li>A move ending in 2 runs only from the second copy, like <code>knockIn2</code>. Every move has a 2 form.</li>
+  <li><code>reelSpin</code> matches a spin in either direction. <code>reelClockwise</code> and <code>reelCounterclockwise</code> match only one direction.</li>
+  <li>When two actions could run, the one with more moves wins.</li>
+  <li>Each order of moves runs one action. If two bindings have the same moves, the last one is used.</li>
+  <li>An action only runs if its controls are on the screen.</li>
+</ul>
+
+<p>Moves:</p>
+<ul>
+  <li><code>knockIn</code> Press the button in / ボタンを押し込む</li>
+  <li><code>knockOut</code> Release the button / ボタンを戻す</li>
+  <li><code>weightUp</code> Shake weight up / 振っておもりを上へ</li>
+  <li><code>weightDown</code> Shake weight down / 振っておもりを下へ</li>
+  <li><code>leverUp</code> Flip lever up / レバーを上げる</li>
+  <li><code>leverDown</code> Flip lever down / レバーを下げる</li>
+  <li><code>sliderLeft</code> Slide left / スライダーを左へ</li>
+  <li><code>sliderRight</code> Slide right / スライダーを右へ</li>
+  <li><code>rollerSpin</code> Spin the roller / ローラーを回す</li>
+  <li><code>reelSpin</code> Spin the reel / リールを回す</li>
+  <li><code>reelClockwise</code> Spin reel clockwise / リールを時計回りに回す</li>
+  <li><code>reelCounterclockwise</code> Spin reel counterclockwise / リールを反時計回りに回す</li>
+  <li><code>verticalRollerSpin</code> Spin the vertical roller / 縦ローラーを回す</li>
+  <li><code>switchOn</code> Flip switch on / スイッチをオンにする</li>
+  <li><code>switchOff</code> Flip switch off / スイッチをオフにする</li>
+  <li><code>boltCycle</code> Pull and release the bolt / ボルトを引いて放す</li>
+  <li><code>arrowLeft</code> Press left arrow / 左の矢印を押す</li>
+  <li><code>arrowCenter</code> Press center button / 中央のボタンを押す</li>
+  <li><code>arrowRight</code> Press right arrow / 右の矢印を押す</li>
+  <li><code>arrowLeftHold</code> Hold left arrow / 左の矢印を長押し</li>
+  <li><code>arrowRightHold</code> Hold right arrow / 右の矢印を長押し</li>
+  <li><code>ignitionOn</code> Turn key to ON / キーをONにする</li>
+  <li><code>ignitionStart</code> Twist key to START / キーをひねってエンジンをかける</li>
+  <li><code>ignitionOff</code> Turn key to OFF / キーをOFFにする</li>
+  <li><code>dialOne</code> Dial 1 / 回転盤で1を回す</li>
+  <li><code>dialTwo</code> Dial 2 / 回転盤で2を回す</li>
+  <li><code>dialThree</code> Dial 3 / 回転盤で3を回す</li>
+  <li><code>dialFour</code> Dial 4 / 回転盤で4を回す</li>
+  <li><code>dialFive</code> Dial 5 / 回転盤で5を回す</li>
+  <li><code>dialSix</code> Dial 6 / 回転盤で6を回す</li>
+  <li><code>dialSeven</code> Dial 7 / 回転盤で7を回す</li>
+  <li><code>dialEight</code> Dial 8 / 回転盤で8を回す</li>
+  <li><code>dialNine</code> Dial 9 / 回転盤で9を回す</li>
+  <li><code>dialZero</code> Dial 0 / 回転盤で0を回す</li>
+  <li><code>throttleTwist</code> Twist the throttle / アクセルをひねる</li>
+  <li><code>throttleFull</code> Open the throttle wide / アクセルを全開にする</li>
+</ul>
+
+<h3>Built-in actions</h3>
+<p>Music</p>
+<ul>
+  <li><code>playMusic</code> Play music / 音楽を再生</li>
+  <li><code>pauseMusic</code> Pause music / 音楽を一時停止</li>
+  <li><code>togglePlayback</code> Toggle play/pause / 再生と一時停止を切り替え</li>
+  <li><code>nextTrack</code> Next track / 次の曲</li>
+  <li><code>previousTrack</code> Previous track / 前の曲</li>
+  <li><code>restartTrack</code> Restart track / 曲の先頭に戻る</li>
+  <li><code>seekForward</code> Forward 15 seconds / 15秒早送り</li>
+  <li><code>seekBackward</code> Back 15 seconds / 15秒巻き戻し</li>
+  <li><code>toggleShuffle</code> Toggle shuffle / シャッフルを切り替え</li>
+  <li><code>toggleRepeat</code> Toggle repeat / リピートを切り替え</li>
+</ul>
+<p>Volume</p>
+<ul>
+  <li><code>volumeUp</code> Volume up / 音量を上げる</li>
+  <li><code>volumeDown</code> Volume down / 音量を下げる</li>
+  <li><code>mute</code> Toggle mute / 消音を切り替え</li>
+</ul>
+<p>Screen</p>
+<ul>
+  <li><code>brightnessUp</code> Brighter / 明るくする</li>
+  <li><code>brightnessDown</code> Dimmer / 暗くする</li>
+  <li><code>brightnessMax</code> Maximum brightness / 明るさを最大にする</li>
+  <li><code>brightnessMin</code> Minimum brightness / 明るさを最小にする</li>
+  <li><code>toggleKeepAwake</code> Toggle keep screen on / 画面を消さないモードを切り替え</li>
+  <li><code>toggleWhiteScreen</code> Light the screen white / 画面全体を白く光らせる</li>
+  <li><code>toggleDarkScreen</code> Black out the screen / 画面全体を暗くする</li>
+</ul>
+<p>Flashlight</p>
+<ul>
+  <li><code>toggleLight</code> Toggle flashlight / ライトを切り替え</li>
+  <li><code>lightOn</code> Flashlight on / ライトをつける</li>
+  <li><code>lightOff</code> Flashlight off / ライトを消す</li>
+  <li><code>cycleLightLevel</code> Change flashlight brightness / ライトの明るさを切り替え</li>
+  <li><code>blinkLight</code> Blink flashlight / ライトを点滅</li>
+  <li><code>sosLight</code> Flash SOS / ライトをSOS点滅</li>
+</ul>
+<p>Vibration</p>
+<ul>
+  <li><code>vibrateShort</code> Short vibration / 短く振動</li>
+  <li><code>vibrateLong</code> Long vibration / 長く振動</li>
+  <li><code>vibrateRhythm</code> Vibrate in rhythm / リズムで振動</li>
+</ul>
+<p>Sounds</p>
+<ul>
+  <li><code>playChime</code> Play a chime / チャイムを鳴らす</li>
+  <li><code>toggleMetronome</code> Toggle metronome / メトロノームを切り替え</li>
+  <li><code>toggleWhiteNoise</code> Toggle white noise / ホワイトノイズを切り替え</li>
+  <li><code>toggleRain</code> Toggle rain sounds / 雨音を切り替え</li>
+</ul>
+<p>Speech</p>
+<ul>
+  <li><code>speakTime</code> Speak time / 時刻を読み上げ</li>
+  <li><code>speakDate</code> Speak date / 日付を読み上げ</li>
+  <li><code>speakBattery</code> Speak battery level / バッテリー残量を読み上げ</li>
+  <li><code>speakStorage</code> Speak free storage / 空き容量を読み上げ</li>
+  <li><code>speakText</code> Speak saved text / 登録した文章を読み上げ. Needs <code>text</code>: the words to speak.</li>
+</ul>
+<p>Display</p>
+<ul>
+  <li><code>showTime</code> Show time / 時刻を表示</li>
+  <li><code>showDate</code> Show date / 日付を表示</li>
+  <li><code>showBattery</code> Show battery level / バッテリー残量を表示</li>
+  <li><code>showStorage</code> Show free storage / 空き容量を表示</li>
+  <li><code>showText</code> Show saved message / 登録したメッセージを表示. Needs <code>text</code>: the message.</li>
+</ul>
+<p>Timers</p>
+<ul>
+  <li><code>timer1</code> 1-minute timer / 1分タイマー</li>
+  <li><code>timer3</code> 3-minute timer / 3分タイマー</li>
+  <li><code>timer5</code> 5-minute timer / 5分タイマー</li>
+  <li><code>timer10</code> 10-minute timer / 10分タイマー</li>
+  <li><code>timer25</code> 25-minute timer / 25分タイマー</li>
+  <li><code>cancelTimer</code> Cancel timer / タイマーを取り消す</li>
+  <li><code>toggleStopwatch</code> Start/stop stopwatch / ストップウォッチを開始／停止</li>
+  <li><code>resetStopwatch</code> Reset stopwatch / ストップウォッチをリセット</li>
+</ul>
+<p>Counter and log</p>
+<ul>
+  <li><code>counterUp</code> Count up / カウンターを増やす</li>
+  <li><code>counterDown</code> Count down / カウンターを減らす</li>
+  <li><code>counterReset</code> Reset counter / カウンターをリセット</li>
+  <li><code>logTime</code> Log current date and time / 今の日時を記録</li>
+  <li><code>copyLog</code> Copy logged times / 記録した日時をコピー</li>
+</ul>
+<p>Random</p>
+<ul>
+  <li><code>coinFlip</code> Flip a coin / コイントス</li>
+  <li><code>rollDice</code> Roll a die / サイコロを振る</li>
+  <li><code>randomNumber</code> Random number 1–100 / 1〜100の数字を抽選</li>
+  <li><code>pickFromList</code> Pick from a saved list / 登録した項目から抽選. Needs <code>text</code>: the items, separated by commas (, or 、) or new lines.</li>
+</ul>
+<p>Copy</p>
+<ul>
+  <li><code>copyText</code> Copy saved text / 登録した文章をコピー. Needs <code>text</code>: the text to copy.</li>
+  <li><code>copyDateTime</code> Copy current date and time / 今の日時をコピー</li>
+</ul>
+<p>App</p>
+<ul>
+  <li><code>cycleColor</code> Switch color / カラーを切り替え</li>
+  <li><code>cycleSound</code> Switch sound pattern / 音のパターンを切り替え</li>
+  <li><code>cycleLayout</code> Switch layout / 画面の配置を切り替え</li>
+  <li><code>cycleSet</code> Switch action set / 動作のセットを切り替え</li>
+  <li><code>resetControls</code> Reset the slider and other controls / スライダーなどの位置をリセット</li>
+  <li><code>lockControls</code> Lock controls / 操作をロック</li>
+  <li><code>unlockControls</code> Unlock controls / ロックを解除</li>
+</ul>
+<p>Open</p>
+<ul>
+  <li><code>openURL</code> Open URL / URLを開く. Needs <code>text</code>: an address such as https://, maps:, mailto:, sms:, or tel:.</li>
+  <li><code>openAppSettings</code> Open this app's settings / このアプリの設定画面を開く</li>
+</ul>
+<p>The lock only holds while a Click Button is on the screen and one of your actions runs <code>unlockControls</code>, so you can always unlock. While locked, only <code>unlockControls</code> runs.</p>
+
+<h3>Analog controls</h3>
+<pre>{ "control": "roller", "target": "volume" }</pre>
+<ul>
+  <li><code>control</code>: <code>slider</code>, <code>roller</code>, <code>roller2</code>, <code>verticalRoller</code>, <code>verticalRoller2</code>, <code>reel</code>, or <code>reel2</code>.</li>
+  <li><code>target</code>: <code>volume</code> (Volume / 音量), <code>brightness</code> (Screen brightness / 画面の明るさ), <code>lightLevel</code> (Flashlight brightness / ライトの明るさ), <code>trackPosition</code> (Place in song / 曲の位置), or <code>trackList</code> (Song selection / 曲の選択).</li>
+</ul>
+<ul>
+  <li>Each control sets one level. If a control is listed twice, the last one is used.</li>
+  <li><code>roller</code>, <code>verticalRoller</code>, and <code>reel</code> are the first copy or the large size, and <code>roller2</code>, <code>verticalRoller2</code>, and <code>reel2</code> are the second copy. <code>slider</code> means both copies and the large size. A vertical roller raises a level when you move it up.</li>
+  <li><code>trackList</code> shows your songs on the Track Display or in the center of the large reel. Turn the control to choose a song.</li>
+  <li>A control can send moves for <code>bindings</code> and set a level at the same time.</li>
+</ul>
+
+<h3>When a file won't import</h3>
+<ul>
+  <li>"The file is too large.": Keep it under 1 MB.</li>
+  <li>"Couldn't read this file format.": Check for missing commas or brackets, a missing <code>version</code> or <code>name</code>, and misspelled moves or built-in actions.</li>
+  <li>"This file version isn't supported.": Set <code>version</code> to 1.</li>
+  <li>"A settings file needs both a layout and actions. Nothing was changed.": Add <code>layout</code> and at least one binding. An empty <code>layoutLandscape</code> also causes this.</li>
+  <li>A message about the layout: A control is unknown, outside the grid, overlapping another, on the settings button, listed twice, or placed in both sizes.</li>
+  <li>A message about the number of moves or the text: Use 1 to 3 moves, and write <code>text</code> only where it's needed.</li>
+</ul>
+
+<h3>Asking an AI to make one</h3>
+<p>Give an AI assistant this page and say what you want, for example: "Make an Analog Click settings file. Portrait and landscape. A lever that starts a 10-minute timer, a Click Button that locks and unlocks, and a roller for volume." Then check that every control fits the grid in both directions before you import it.</p>
+
+<h2>Sample contents</h2>
+<p>Each picture shows the sample on screen with the grid drawn over it. The labels match the layout entries in the file.</p>
+
+<h3>Boombox</h3>
+<img class="portrait" src="assets/boombox-portrait-grid.jpg" width="736" height="1600" loading="lazy" alt="Boombox in portrait with grid">
+<img src="assets/boombox-landscape-grid.jpg" width="1600" height="736" loading="lazy" alt="Boombox in landscape with grid">
+<ul>
+  <li>Arrow Buttons <code>arrows</code>: left plays the previous track, center plays or pauses, right plays the next track.</li>
+  <li>Horizontal Roller <code>roller</code>: volume.</li>
+  <li>Large Reel <code>reelLarge</code>: spin to choose a song from the list in its center.</li>
+</ul>
+<pre>{
+  "version": 1,
+  "name": "Boombox",
+  "layout": ["arrows:0:0", "roller:1:3", "reelLarge:0:5"],
+  "layoutLandscape": ["reelLarge:0:0", "roller:7:1", "arrows:7:3"],
+  "bindings": [
+    { "actions": ["arrowCenter"], "builtIn": "togglePlayback" },
+    { "actions": ["arrowRight"], "builtIn": "nextTrack" },
+    { "actions": ["arrowLeft"], "builtIn": "previousTrack" }
+  ],
+  "analog": [
+    { "control": "reel", "target": "trackList" },
+    { "control": "roller", "target": "volume" }
+  ]
+}</pre>
+
+<h3>Focus Timer</h3>
+<img class="portrait" src="assets/focus-portrait-grid.jpg" width="736" height="1600" loading="lazy" alt="Focus Timer in portrait with grid">
+<img src="assets/focus-landscape-grid.jpg" width="1600" height="736" loading="lazy" alt="Focus Timer in landscape with grid">
+<ul>
+  <li>Slider right, then spin the Reel: 25-minute timer.</li>
+  <li>Slider left, then spin the Reel: 5-minute timer.</li>
+  <li>Press the Click Button in: cancel the timer.</li>
+  <li>Flip the lever up: keep the screen on, or stop keeping it on.</li>
+</ul>
+<pre>{
+  "version": 1,
+  "name": "Focus Timer",
+  "layout": ["lever:0:0", "knock:2:0", "slider:1:3", "reel:1:5"],
+  "layoutLandscape": ["lever:0:0", "knock:2:0", "reel:0:2", "slider:6:2"],
+  "bindings": [
+    { "actions": ["sliderRight", "reelSpin"], "builtIn": "timer25" },
+    { "actions": ["sliderLeft", "reelSpin"], "builtIn": "timer5" },
+    { "actions": ["knockIn"], "builtIn": "cancelTimer" },
+    { "actions": ["leverUp"], "builtIn": "toggleKeepAwake" }
+  ]
+}</pre>
+
+<h3>Flashlight Panel</h3>
+<img class="portrait" src="assets/flashlight-portrait-grid.jpg" width="736" height="1600" loading="lazy" alt="Flashlight Panel in portrait with grid">
+<img src="assets/flashlight-landscape-grid.jpg" width="1600" height="736" loading="lazy" alt="Flashlight Panel in landscape with grid">
+<ul>
+  <li>Click Button, in or out: turn the flashlight on or off.</li>
+  <li>Flip the lever up: blink the flashlight.</li>
+  <li>Guarded Switch on: flash SOS.</li>
+  <li>Pull and release the bolt: light the screen white, or turn it back.</li>
+  <li>Horizontal Roller: flashlight brightness.</li>
+</ul>
+<pre>{
+  "version": 1,
+  "name": "Flashlight Panel",
+  "layout": ["knock:0:0", "lever:2:0", "guardedSwitch:0:3", "bolt:1:6", "roller:1:8"],
+  "layoutLandscape": ["knock:0:0", "lever:2:0", "guardedSwitch:5:0", "bolt:5:3", "roller:5:5"],
+  "bindings": [
+    { "actions": ["knockIn"], "builtIn": "toggleLight" },
+    { "actions": ["knockOut"], "builtIn": "toggleLight" },
+    { "actions": ["leverUp"], "builtIn": "blinkLight" },
+    { "actions": ["switchOn"], "builtIn": "sosLight" },
+    { "actions": ["boltCycle"], "builtIn": "toggleWhiteScreen" }
+  ],
+  "analog": [
+    { "control": "roller", "target": "lightLevel" }
+  ]
+}</pre>
+<p class="note">The downloadable files are formatted differently but have the same contents.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:gsolyamasita@gmail.com">gsolyamasita@gmail.com</a></p>
+
+<h2 id="ja" lang="ja">日本語</h2>
+<div lang="ja">
+<p>設定ファイルは、画面の配置と動作を1つにまとめたJSONファイルです。横画面の配置も入れられます。読み込むと、配置は置き換わり、動作はマイセットに追加されます。マイセットに同じ操作の動作があるときは、ファイルの内容に置き換わります。横画面の配置がないファイルを読み込んでも、横画面の配置は変わりません。配置か動作のどちらかが欠けたファイルでは、何も変更されません。読み込みと書き出しにはフル版が必要です。</p>
+<p>上のサンプルをダウンロードして「ファイル」アプリに保存し、アプリの設定の「設定ファイルを読み込む」から読み込んでください。「設定ファイルを書き出す」を選ぶと、縦横の配置とマイセットが1つのファイルに保存されます。</p>
+
+<h3>自分で作る</h3>
+<p>文字コードUTF-8、拡張子 .json のテキストファイルです。テキストエディタで書くか、このページをAIに読ませて、作りたい画面を伝えてください。項目の名前とアイテムの一覧は、上の英語の説明と同じです（各項目に日本語名を付けています）。大文字と小文字は区別されます。ファイルは1MBまでです。</p>
+<ul>
+  <li><code>version</code>（必須）：1にします。</li>
+  <li><code>name</code>（必須）：ファイルの名前です。1〜100文字です。</li>
+  <li><code>layout</code>（必須）：縦画面の配置です。1つ以上書きます。</li>
+  <li><code>layoutLandscape</code>（省略可）：横画面の配置です。省略すると、今の横画面の配置が残ります。書くときは空にできません。</li>
+  <li><code>bindings</code>（必須）：動作です。1〜100件です。</li>
+  <li><code>analog</code>（省略可）：動かしている間、音量などを直接変えるアイテムです。</li>
+</ul>
+
+<h3>配置の書き方</h3>
+<ul>
+  <li><code>"アイテム:列:行"</code> と書きます。指定するのはアイテムの左上のマスで、左上が0:0です。</li>
+  <li>縦画面は横6列×縦12行（列0〜5、行0〜11）、横画面は横12列×縦6行（列0〜11、行0〜5）です。</li>
+  <li>右上のマスには設定ボタンがあるので使えません。縦画面は5:0、横画面は11:0です。</li>
+  <li>マスからはみ出したり、ほかのアイテムと重なったりする場所には置けません。</li>
+  <li>多くのアイテムは2個まで置けます。2個目は名前の最後に2を付けます（<code>knock2</code> など）。1個目も置いてください。</li>
+  <li>大きいサイズ（<code>sliderLarge</code> など）は、同じアイテムの通常サイズと一緒には置けず、2個目もありません。</li>
+  <li>決まりに合わない項目が1つでもあると、ファイルは読み込まれません。</li>
+</ul>
+
+<h3>動作の書き方</h3>
+<ul>
+  <li><code>actions</code>（必須）：動かす順番です。1〜3個です。4秒以内に全部行うと、<code>builtIn</code> の動作が実行されます。</li>
+  <li><code>builtIn</code>（必須）：実行する動作です。</li>
+  <li><code>text</code>：文章やアドレスが必要な5つの動作（<code>speakText</code>、<code>showText</code>、<code>copyText</code>、<code>pickFromList</code>、<code>openURL</code>）にだけ、必ず書きます。1〜500文字です。<code>pickFromList</code> の項目は、読点（、）、カンマ、改行で区切ります。</li>
+  <li>2の付かない操作は、1個目と2個目のどちらでも実行されます。2の付いた操作（<code>knockIn2</code> など）は、2個目だけで実行されます。</li>
+  <li><code>reelSpin</code> はどちら向きに回しても実行されます。向きを決めるときは <code>reelClockwise</code> か <code>reelCounterclockwise</code> を使います。</li>
+  <li>実行できる動作が2つあるときは、操作の多いほうが実行されます。同じ操作の動作が2つあるときは、後に書いたほうが使われます。</li>
+  <li>使うアイテムが画面にないと、その動作は実行できません。おもりは、画面にあるときだけ振って動かせます。</li>
+  <li>操作のロックは、ノック式ボタンが画面にあり、<code>unlockControls</code> を割り当てているときだけかかります。ロック中は <code>unlockControls</code> だけが実行されます。</li>
+</ul>
+
+<h3>アナログ操作の書き方</h3>
+<ul>
+  <li><code>control</code>：<code>slider</code>、<code>roller</code>、<code>verticalRoller</code>、<code>reel</code>、<code>reel2</code> のどれかです。</li>
+  <li><code>target</code>：<code>volume</code>（音量）、<code>brightness</code>（画面の明るさ）、<code>lightLevel</code>（ライトの明るさ）、<code>trackPosition</code>（曲の位置）、<code>trackList</code>（曲の選択）のどれかです。</li>
+  <li>1つのアイテムが変えられるのは1つだけです。同じアイテムを2回書くと、後のほうが使われます。</li>
+  <li><code>reel</code> は1個目のリールか大きいリール、<code>reel2</code> は2個目のリールです。<code>slider</code>、<code>roller</code>、<code>verticalRoller</code> は、2個目と大きいサイズにも使われます。</li>
+  <li><code>trackList</code> を割り当てると、曲名表示か大きいリールの中央に曲のリストが出ます。</li>
+</ul>
+
+<h3>読み込めないときは</h3>
+<ul>
+  <li>「ファイルが大きすぎます。」：1MB以下にしてください。</li>
+  <li>「ファイルの形式を読み取れませんでした。」：カンマやかっこの抜け、<code>version</code> や <code>name</code> の抜け、操作名や動作名の間違いを確かめてください。</li>
+  <li>「このバージョンのファイルには対応していません。」：<code>version</code> を1にしてください。</li>
+  <li>「配置と動作の両方が入っているファイルだけ扱えます。」：<code>layout</code> と、1件以上の <code>bindings</code> を書いてください。空の <code>layoutLandscape</code> でもこの表示になります。</li>
+  <li>配置についての表示：名前の間違い、マスからのはみ出し、重なり、設定ボタンのマス、同じアイテムの重複、大小両方の配置がないか確かめてください。</li>
+</ul>
+<p>AIに頼むときの例：「Analog Clickの設定ファイルを作って。縦と横の両方。レバーで10分タイマー、ノック式ボタンでロックと解除、ローラーで音量。」できたら、縦と横の両方でアイテムがマスに収まっているか確かめてから読み込んでください。</p>
+
+</div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Analog Click</span>
+    <a href="index.html">Home</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a class="spacer" href="mailto:gsolyamasita@gmail.com">gsolyamasita@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+// Build the table of contents from the headings and highlight the section in view.
+(function () {
+  var toc = document.getElementById('toc');
+  var list = toc.querySelector('ul');
+  var links = [];
+  document.querySelectorAll('.doc h2, .doc h3').forEach(function (h, i) {
+    if (!h.id) h.id = 'section-' + (i + 1);
+    var li = document.createElement('li');
+    if (h.tagName === 'H3') li.className = 'sub';
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.textContent;
+    li.appendChild(a);
+    list.appendChild(li);
+    links.push({ heading: h, link: a });
+  });
+  var narrow = window.matchMedia('(max-width: 860px)');
+  function fit() { toc.open = !narrow.matches; }
+  fit();
+  narrow.addEventListener('change', fit);
+  list.addEventListener('click', function () { if (narrow.matches) toc.open = false; });
+  function mark() {
+    var current = links[0];
+    links.forEach(function (item) {
+      if (item.heading.getBoundingClientRect().top < 120) current = item;
+    });
+    links.forEach(function (item) { item.link.classList.toggle('active', item === current); });
+  }
+  mark();
+  window.addEventListener('scroll', mark, { passive: true });
+})();
+</script>
+
+</body>
+</html>
