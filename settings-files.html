@@ -112,7 +112,7 @@
 <p>Size is columns × rows. The moves are what you write in <code>actions</code>. The analog name is what you write in <code>analog</code>.</p>
 <ul>
   <li><code>knock</code> Click Button / ノック式ボタン, 2×2. Moves: <code>knockIn</code>, <code>knockOut</code>.</li>
-  <li><code>weight</code> Weight / おもり, 1×2. Moves: <code>weightUp</code>, <code>weightDown</code>. Shake the iPhone to move it. Shaking does nothing unless a weight is on the screen.</li>
+  <li><code>weight</code> Weight / おもり, 1×2. Moves: <code>weightUp</code>, <code>weightDown</code>. Shake the iPhone to move it; on iPad and Mac, flick the weight instead. Shaking does nothing unless a weight is on the screen.</li>
   <li><code>lever</code> Flip Lever / 跳ね上げレバー, 2×2. Moves: <code>leverUp</code>, <code>leverDown</code>.</li>
   <li><code>slider</code> Slider / スライダー, 4×1. <code>sliderLarge</code>, 6×3. Moves: <code>sliderLeft</code>, <code>sliderRight</code>. Analog: <code>slider</code>.</li>
   <li><code>roller</code> Horizontal Roller / 横ローラー, 4×1. <code>rollerLarge</code>, 4×2. Move: <code>rollerSpin</code>. Analog: <code>roller</code>, and <code>roller2</code> for the second copy.</li>
@@ -443,7 +443,7 @@
   <li>2の付かない操作は、1個目と2個目のどちらでも実行されます。2の付いた操作（<code>knockIn2</code> など）は、2個目だけで実行されます。</li>
   <li><code>reelSpin</code> はどちら向きに回しても実行されます。向きを決めるときは <code>reelClockwise</code> か <code>reelCounterclockwise</code> を使います。</li>
   <li>実行できる動作が2つあるときは、操作の多いほうが実行されます。同じ操作の動作が2つあるときは、後に書いたほうが使われます。</li>
-  <li>使うアイテムが画面にないと、その動作は実行できません。おもりは、画面にあるときだけ振って動かせます。</li>
+  <li>使うアイテムが画面にないと、その動作は実行できません。おもりは画面にあるときだけ動かせます。iPhoneでは本体を振り、iPadとMacではおもりをはじいて動かします。</li>
   <li>操作のロックは、ノック式ボタンが画面にあり、<code>unlockControls</code> を割り当てているときだけかかります。ロック中は <code>unlockControls</code> だけが実行されます。</li>
 </ul>
 

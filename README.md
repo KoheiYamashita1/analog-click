@@ -1,6 +1,6 @@
 # Analog Click Support
 
-The support site for the iPhone app [Analog Click](https://apps.apple.com/app/id6829236610), published with GitHub Pages at https://koheiyamashita1.github.io/analog-click/.
+The support site for [Analog Click](https://apps.apple.com/app/id6829236610) on iPhone, iPad, and Mac (Apple silicon), published with GitHub Pages at https://koheiyamashita1.github.io/analog-click/.
 
 | File | Page |
 | --- | --- |
